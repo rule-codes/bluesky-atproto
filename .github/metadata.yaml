@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "The AT Protocol's requests and replies for Swift: a session, a service token, a record, a blob and a record key, as types."
+topics:
+  - standards
+  - bluesky
+  - atproto
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
