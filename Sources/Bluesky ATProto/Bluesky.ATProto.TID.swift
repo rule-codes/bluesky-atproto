@@ -1,4 +1,4 @@
-extension Bluesky.ATProto {
+extension Bluesky.Atproto {
     /// A timestamp identifier (TID specification): a 64-bit integer whose top bit is 0, whose next 53 bits are
     /// microseconds since 1970 and whose last 10 bits are a clock identifier, written as 13 characters of
     /// base32-sortable. It is the key of a record whose lexicon says `tid`.
@@ -22,7 +22,7 @@ extension Bluesky.ATProto {
     }
 }
 
-extension Bluesky.ATProto.TID {
+extension Bluesky.Atproto.TID {
     /// The 32 characters of base32-sortable, in order of value.
     static let alphabet = Array("234567abcdefghijklmnopqrstuvwxyz".utf8)
 }

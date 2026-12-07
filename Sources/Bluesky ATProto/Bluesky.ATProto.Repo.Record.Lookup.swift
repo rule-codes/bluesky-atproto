@@ -1,12 +1,12 @@
-extension Bluesky.ATProto.Repo.Record {
+extension Bluesky.Atproto.Repo.Record {
     /// The parameters of `com.atproto.repo.getRecord`: the account, the collection and the record key. It needs
     /// no authentication. When no such record exists the server answers 400 with the error ``missing``.
     public struct Lookup: Sendable, Hashable {
-        public let repo: Bluesky.ATProto.DID
+        public let repo: Bluesky.Atproto.DID
         public let collection: String
-        public let key: Bluesky.ATProto.TID
+        public let key: Bluesky.Atproto.TID
 
-        public init(repo: Bluesky.ATProto.DID, collection: String, key: Bluesky.ATProto.TID) {
+        public init(repo: Bluesky.Atproto.DID, collection: String, key: Bluesky.Atproto.TID) {
             self.repo = repo
             self.collection = collection
             self.key = key
@@ -14,7 +14,7 @@ extension Bluesky.ATProto.Repo.Record {
     }
 }
 
-extension Bluesky.ATProto.Repo.Record.Lookup {
+extension Bluesky.Atproto.Repo.Record.Lookup {
     /// The query's name; it is called with GET.
     public static let method = "com.atproto.repo.getRecord"
 

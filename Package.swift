@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Bluesky ATProto", targets: ["Bluesky ATProto"])
+        .library(name: "Bluesky Atproto", targets: ["Bluesky Atproto"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/bluesky", branch: "main"),
@@ -21,7 +21,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Bluesky ATProto",
+            name: "Bluesky Atproto",
             dependencies: [
                 .product(name: "Bluesky", package: "bluesky"),
                 .product(name: "Byte", package: "byte"),
@@ -29,9 +29,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Bluesky ATProto Tests",
+            name: "Bluesky Atproto Tests",
             dependencies: [
-                .target(name: "Bluesky ATProto"),
+                .target(name: "Bluesky Atproto"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]

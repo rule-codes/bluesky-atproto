@@ -1,4 +1,4 @@
-extension Bluesky.ATProto {
+extension Bluesky.Atproto {
     /// A decentralized identifier of an account (DID specification): `did:`, a method in lowercase letters, `:`
     /// and the method's own identifier, at most 2048 characters.
     public struct DID: Sendable, Hashable, CustomStringConvertible {
@@ -16,7 +16,7 @@ extension Bluesky.ATProto {
     }
 }
 
-extension Bluesky.ATProto.DID {
+extension Bluesky.Atproto.DID {
     /// Whether the method's identifier may hold `byte`: a letter, a digit, or one of `.`, `_`, `:`, `%`, `-`.
     static func admits(_ byte: UInt8) -> Bool {
         switch byte {

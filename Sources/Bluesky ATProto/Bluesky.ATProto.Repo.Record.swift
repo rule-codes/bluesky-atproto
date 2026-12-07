@@ -1,4 +1,4 @@
-extension Bluesky.ATProto.Repo {
+extension Bluesky.Atproto.Repo {
     /// A record as its repository names it, the reply of `com.atproto.repo.createRecord` and
     /// `com.atproto.repo.getRecord`: its address, an `at://` URI of the account, the collection and the record
     /// key; and the content identifier of what it holds.
@@ -13,15 +13,15 @@ extension Bluesky.ATProto.Repo {
     }
 }
 
-extension Bluesky.ATProto.Repo.Record {
+extension Bluesky.Atproto.Repo.Record {
     /// The record that the JSON `bytes` spell.
-    public init(_ bytes: [UInt8]) throws(Bluesky.ATProto.Unreadable) {
-        let members = try Bluesky.ATProto.Members(bytes)
+    public init(_ bytes: [UInt8]) throws(Bluesky.Atproto.Unreadable) {
+        let members = try Bluesky.Atproto.Members(bytes)
         self.init(uri: try members.string("uri"), cid: try members.string("cid"))
     }
 
     /// The address of the record with `key` in `collection` of the account `did`.
-    public init(did: Bluesky.ATProto.DID, collection: String, key: Bluesky.ATProto.TID, cid: String) {
+    public init(did: Bluesky.Atproto.DID, collection: String, key: Bluesky.Atproto.TID, cid: String) {
         self.init(uri: "at://\(did)/\(collection)/\(key)", cid: cid)
     }
 }

@@ -1,6 +1,6 @@
 import IETF_RFC_8259
 
-extension Bluesky.ATProto.Server.Session {
+extension Bluesky.Atproto.Server.Session {
     /// The input of `com.atproto.server.createSession`: the account's handle or other identifier, and a password.
     /// For a program that is an app password, never the account's own.
     public struct Creation: Sendable, Hashable {
@@ -14,7 +14,7 @@ extension Bluesky.ATProto.Server.Session {
     }
 }
 
-extension Bluesky.ATProto.Server.Session.Creation {
+extension Bluesky.Atproto.Server.Session.Creation {
     /// The procedure's name; it is called with POST.
     public static let method = "com.atproto.server.createSession"
 

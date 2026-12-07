@@ -1,10 +1,10 @@
 import IETF_RFC_8259
 
-extension Bluesky.ATProto.Server {
+extension Bluesky.Atproto.Server {
     /// An authentication session, the reply of `com.atproto.server.createSession`: who the account is, the
     /// access token that authenticates requests for a few minutes, and the refresh token that renews it.
     public struct Session: Sendable, Hashable {
-        public let did: Bluesky.ATProto.DID
+        public let did: Bluesky.Atproto.DID
         public let handle: String
         public let access: String
         public let refresh: String
@@ -14,7 +14,7 @@ extension Bluesky.ATProto.Server {
         /// when the reply carries the document.
         public let server: String?
 
-        public init(did: Bluesky.ATProto.DID, handle: String, access: String, refresh: String, confirmed: Bool? = nil, server: String? = nil) {
+        public init(did: Bluesky.Atproto.DID, handle: String, access: String, refresh: String, confirmed: Bool? = nil, server: String? = nil) {
             self.did = did
             self.handle = handle
             self.access = access
@@ -25,11 +25,11 @@ extension Bluesky.ATProto.Server {
     }
 }
 
-extension Bluesky.ATProto.Server.Session {
+extension Bluesky.Atproto.Server.Session {
     /// The session that the JSON `bytes` spell.
-    public init(_ bytes: [UInt8]) throws(Bluesky.ATProto.Unreadable) {
-        let members = try Bluesky.ATProto.Members(bytes)
-        guard let did = Bluesky.ATProto.DID(try members.string("did")) else { throw Bluesky.ATProto.Unreadable("did") }
+    public init(_ bytes: [UInt8]) throws(Bluesky.Atproto.Unreadable) {
+        let members = try Bluesky.Atproto.Members(bytes)
+        guard let did = Bluesky.Atproto.DID(try members.string("did")) else { throw Bluesky.Atproto.Unreadable("did") }
         var server: String?
         for service in members["didDoc"]?["service"]?.array ?? [] {
             if let id = service["id"]?.string, id.hasSuffix("#atproto_pds"), let endpoint = service["serviceEndpoint"]?.string {
