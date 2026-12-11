@@ -1,8 +1,6 @@
 public import IETF_RFC_8259
 
 extension Bluesky.Atproto.Repo {
-    /// A reference to a file that an account's data server holds (data model, blob type): the content identifier
-    /// of its bytes, its media type and its size. A record names a blob by this value.
     public struct Blob: Sendable, Hashable {
         public let link: String
         public let type: String
@@ -17,7 +15,6 @@ extension Bluesky.Atproto.Repo {
 }
 
 extension Bluesky.Atproto.Repo.Blob {
-    /// The blob that a JSON value spells.
     public init(_ value: IETF.RFC.`8259`.Value?) throws(Bluesky.Atproto.Unreadable) {
         let members = try Bluesky.Atproto.Members(value, "blob")
         self.init(
@@ -27,7 +24,6 @@ extension Bluesky.Atproto.Repo.Blob {
         )
     }
 
-    /// The blob as the JSON value a record holds.
     public var json: IETF.RFC.`8259`.Value {
         ["$type": "blob", "ref": ["$link": .string(link)], "mimeType": .string(type), "size": .number(.init(size))]
     }

@@ -1,10 +1,7 @@
 extension Bluesky.Atproto {
-    /// A decentralized identifier of an account (DID specification): `did:`, a method in lowercase letters, `:`
-    /// and the method's own identifier, at most 2048 characters.
     public struct DID: Sendable, Hashable, CustomStringConvertible {
         public let description: String
 
-        /// The identifier `text` spells, or nil when it is not a DID.
         public init?(_ text: String) {
             let parts = text.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false)
             guard parts.count == 3, parts[0] == "did", text.utf8.count <= 2048 else { return nil }
@@ -17,7 +14,6 @@ extension Bluesky.Atproto {
 }
 
 extension Bluesky.Atproto.DID {
-    /// Whether the method's identifier may hold `byte`: a letter, a digit, or one of `.`, `_`, `:`, `%`, `-`.
     static func admits(_ byte: UInt8) -> Bool {
         switch byte {
         case UInt8(ascii: "a")...UInt8(ascii: "z"), UInt8(ascii: "A")...UInt8(ascii: "Z"), UInt8(ascii: "0")...UInt8(ascii: "9"): true
