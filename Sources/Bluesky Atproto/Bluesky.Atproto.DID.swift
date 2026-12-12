@@ -3,11 +3,18 @@ extension Bluesky.Atproto {
         public let description: String
 
         public init?(_ text: String) {
-            let parts = text.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false)
-            guard parts.count == 3, parts[0] == "did", text.utf8.count <= 2048 else { return nil }
-            guard !parts[1].isEmpty, parts[1].utf8.allSatisfy({ $0 >= UInt8(ascii: "a") && $0 <= UInt8(ascii: "z") }) else { return nil }
-            guard !parts[2].isEmpty, parts[2].last != ":", parts[2].last != "%" else { return nil }
-            guard parts[2].utf8.allSatisfy({ Self.admits($0) }) else { return nil }
+            let bytes = text.utf8
+            guard bytes.count <= 2048,
+                let first = bytes.firstIndex(of: UInt8(ascii: ":")),
+                bytes[..<first].elementsEqual("did".utf8)
+            else { return nil }
+            let rest = bytes[bytes.index(after: first)...]
+            guard let second = rest.firstIndex(of: UInt8(ascii: ":")) else { return nil }
+            let method = rest[..<second]
+            let identifier = rest[rest.index(after: second)...]
+            guard !method.isEmpty, method.allSatisfy({ $0 >= UInt8(ascii: "a") && $0 <= UInt8(ascii: "z") }) else { return nil }
+            guard let last = identifier.last, last != UInt8(ascii: ":"), last != UInt8(ascii: "%") else { return nil }
+            guard identifier.allSatisfy({ Self.admits($0) }) else { return nil }
             description = text
         }
     }
