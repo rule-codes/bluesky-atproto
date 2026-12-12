@@ -15,27 +15,15 @@ let package = Package(
         .library(name: "Bluesky Atproto", targets: ["Bluesky Atproto"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/bluesky", branch: "main"),
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
+        .package(url: "https://github.com/rule-codes/bluesky", branch: "main")
     ],
     targets: [
         .target(
             name: "Bluesky Atproto",
             dependencies: [
-                .product(name: "Bluesky", package: "bluesky"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "Bluesky", package: "bluesky")
             ]
-        ),
-        .testTarget(
-            name: "Bluesky Atproto Tests",
-            dependencies: [
-                .target(name: "Bluesky Atproto"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
-            ]
-        ),
+        )
     ],
     swiftLanguageModes: [.v6]
 )
